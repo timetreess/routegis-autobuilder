@@ -12,6 +12,27 @@ RouteGIS AutoBuilder는 토목 도면의 선 객체를 읽고, 사업구간 주�
 
 이 프로젝트는 그 반복 작업을 한 번에 처리해, 사용자가 데이터 변환보다 실제 검토에 더 빨리 들어갈 수 있게 만드는 것을 목표로 합니다.
 
+## 데모: 가상 노선으로 만든 웹 지도
+
+[웹 지도 데모 열기](https://timetreess.github.io/routegis-autobuilder/) · [데모 DXF 내려받기](https://timetreess.github.io/routegis-autobuilder/virtual_route.dxf)
+
+![가상 노선 DXF로 생성한 단일 HTML 웹 지도](docs/images/virtual-route-demo.png)
+
+데모의 도면과 주변 공간정보는 모두 가상 데이터입니다. 실제 사업, 회사 도면, 공급기관 자료가 아닙니다.
+
+- 도면: 직선 2.1 km, 반지름 2,000 m 원곡선, 직선 2.6 km로 된 약 5.7 km 중심선(`CENTER`), 양측 10 m 차도 경계(`ROAD_EDGE`), 500 m 간격 측점 문자(`STA`)
+- 공간정보: 기본 프로필 6종(생태자연도, 토지소유, 국가유산, 송전선로, 송전철탑, 하천구역)을 흉내 낸 가상 도형. 모든 객체의 `비고` 속성과 출처 표시에 가상 데이터임을 적습니다.
+- 처리: 실제 빌드 파이프라인을 오프라인 Fixture 공급자로 실행합니다. 분석 범위는 500 m입니다.
+- 배경지도: 공개 페이지는 VWorld 일반지도를 불러오므로 가상 도형이 실제 지형과 맞지 않습니다. 위 화면은 **배경지도 없음**으로 찍었습니다.
+
+같은 결과를 직접 만들려면 패키지를 설치한 뒤 아래 명령을 실행합니다. `site/index.html`과 `site/virtual_route.dxf`가 생깁니다.
+
+```bash
+python examples/virtual_route_demo.py --output site
+```
+
+`src/`나 데모 스크립트의 변경이 `main`에 반영되면 [Demo page 워크플로](.github/workflows/pages.yml)가 같은 명령으로 페이지를 만들어 `gh-pages` 브랜치에 올립니다. 생성된 HTML은 `main`에 커밋하지 않습니다.
+
 ---
 
 ## 일단 실행하면 무엇이 달라지나요?

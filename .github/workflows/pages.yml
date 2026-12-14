@@ -1,0 +1,51 @@
+---
+name: Demo page
+
+# Builds the fictional-route web map demo and publishes it to the gh-pages branch.
+# The generated HTML is never committed to main.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "examples/virtual_route_demo.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-page
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Build and publish demo
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+      - name: Install package
+        run: |
+          uv venv --python 3.12
+          uv pip install --python .venv/bin/python -e .
+      - name: Build demo page
+        run: .venv/bin/python examples/virtual_route_demo.py --output site
+      - name: Push to gh-pages
+        working-directory: site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898283+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Publish demo page from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

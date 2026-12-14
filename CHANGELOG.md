@@ -6,6 +6,10 @@ The public repository starts with version 0.2.3. Earlier entries describe the ap
 
 ## [Unreleased]
 
+### Added
+
+- Add a fictional-route web map demo: `examples/virtual_route_demo.py` builds the standalone HTML from a synthetic DXF and synthetic spatial layers, and the `Demo page` workflow publishes it to the `gh-pages` branch.
+
 ## [0.3.4] - 2026-11-02
 
 ### Fixed
